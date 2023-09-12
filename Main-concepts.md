@@ -62,3 +62,16 @@ Example of node that is using `image` renderer:
 },
 ```
 Node `"example_node_1"` renders image `"example_image_1"` that was previously registered. It's static image, so nothing should be passed via `input_pads`.
+
+### Fallback
+
+Fallback is a mechanism that allows user to specify alternative node to use for rendering if the original node failed to produce a frame.
+
+All nodes should always produce a frame when they all inputs are provided, so the only way for frame to be missing are the input streams or nodes that depend on them. When input stream stopped or is behind for some reason, the compositor will keep sending the last received frame, but if that last frame is older than `stream_fallback_timeout_ms` (defined in the init request), then no frames are passed and node that depend on that input need to handle that.
+
+When node does not receive a frame on one of the input pads it can handle it in 2 ways. Render it anyway without that frame, or stop producing frames on it's output too. Behavior is specific for a node type, for example `shader` node will provide an option to the user to select fallback strategy, but `builtin` transformation like `transform_to_resolution` will always stop producing frames when input ones are missing.
+
+When node does not produce a frame, compositor will attempt to produce frames using fallback implementation (if one is provided). If `fallback_id` field is defined on that node, then compositor will try to render it. If render produced new frame, then it will be passed to other nodes instead of the original node. In cases when there is no fallback or fallback did not produce a frame,  missing frame is propagated from node to node. If empty input is propagated all the way to the output node then it will produce black screen on the output.
+
+
+

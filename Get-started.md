@@ -17,7 +17,7 @@ cargo run --release --example <example_name>
 
 ## How read/modify examples?
 
-You don't need to know Rust to run or modify our examples. When you open one of the **\*.rs** files from `examples` directory, you will see:
+You do not need to know Rust to run or modify our examples. When you open one of the **\*.rs** files from `examples` directory, you will see:
 - `main` function that starts the compositor.
 - `start_example_client_code` function that starts (after some delay) a code that would normally come from a client application. In our case, it's responsible for:
   - Sending HTTP requests that start/configure compositor instance.
@@ -30,7 +30,7 @@ Example requests that we are sending from client code are defined using `json!` 
 
 > Based on [simple_ffmpeg](https://github.com/membraneframework/video_compositor/blob/master/examples/simple_ffmpeg.rs) example 
 
-Init request that starts compositor, provides some configuration options that can't be changed dynamically, e.g. whether web renderer support should be enabled.
+Init request that starts compositor, provides some configuration options that can't be changed dynamically, for example whether web renderer support should be enabled.
 
 ```rust
     common::post(&json!({
