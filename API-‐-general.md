@@ -57,8 +57,8 @@ Update [scene](https://github.com/membraneframework/video_compositor/wiki/Main-c
 
 - `nodes` - List of nodes in the pipeline. Each node defines how inputs are converted into an output.
   - `nodes[].node_id` - Id of a node.
-  - `nodes[].input_pads` - List of node ids that identify nodes needed for current node to render. Actual meaning of that list depend on specific node implementation.
-  - `nodes[].fallback_id` - Id of a node that will be used instead of the current one if fallback is triggered.
+  - `nodes[].input_pads` - List of node ids that identify nodes needed for a current node to render. The actual meaning of that list depends on specific node implementation.
+  - `nodes[].fallback_id` - Id of a node that will be used instead of the current one if [fallback](https://github.com/membraneframework/video_compositor/wiki/Main-concepts#fallback) is triggered.
   - `nodes[].*` - other params depend on the node type. See [Api - nodes](https://github.com/membraneframework/video_compositor/wiki/API-%E2%80%90-nodes) for more.
 - `outputs` - List of outputs. Identifies which nodes should be used to produce RTP output streams.
   - `outputs[].output_id` - Id of an already registered output stream. See `RegisterOutputStream`.
