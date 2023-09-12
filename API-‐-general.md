@@ -2,6 +2,9 @@
 
 Compositor exposes HTTP API on port 8001. After spawning a compositor process the first request has to be [an init request](https://github.com/membraneframework/video_compositor/wiki/API-%E2%80%90-general#init).
 
+After the compositor is initialized you can configure the compositor processing pipeline using `RegisterInputStream`/`RegisterOutputStre`/`UpdateScene` requests and when you are ready to start sending output stream you can send a `Start` request.
+
+After the compositor is started with a `Start` request you can keep using `RegisterInputStream`, `RegisterOutputStre`, `UpdateScene` and others to modify the pipeline in real time.
 
 ## Request types
 
@@ -25,6 +28,18 @@ Init request triggers the initial setup of a compositor. It defines the base set
 - `web_renderer.init` - Enable web renderer support. If `false`, an attempt to register any transformation that is using a web renderer will fail.
 - `framerate` - Target framerate of the output streams.
 - `stream_fallback_timeout_ms` (default: 1000) - Timeout that defines when the compositor should switch to fallback on the input stream that stopped sending frames. See [fallback documentation](https://github.com/membraneframework/video_compositor/wiki/Main-concepts#fallback) to learn more.
+
+***
+
+### Start
+
+```typescript
+{
+    type: "start"
+}
+```
+
+Starts the processing pipeline. If outputs are registered and defined in scene then compositor will start to send the RTP stream.
 
 ***
 
