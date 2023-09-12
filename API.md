@@ -88,8 +88,8 @@ RegisterOutputStream {
     port: number,
     ip: string,
     resolution: {
-        "width: number,
-        "height: number,
+        width: number,
+        height: number,
     },
     encoder_settings: {
         preset: EncoderPreset
