@@ -39,7 +39,7 @@ Init request triggers the initial setup of a compositor. It defines the base set
 }
 ```
 
-Starts the processing pipeline. If outputs are registered and defined in scene then compositor will start to send the RTP stream.
+Starts the processing pipeline. If outputs are registered and defined in the scene then the compositor will start to send the RTP stream.
 
 ***
 
