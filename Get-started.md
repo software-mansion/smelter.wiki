@@ -17,7 +17,7 @@ cargo run --release --example <example_name>
 
 ## How read/modify examples?
 
-You do not need to know Rust to run or modify our examples. When you open one of the **\*.rs** files from `examples` directory, you will see:
+You do not need to know Rust to run or modify our examples. When you open one of the **\*.rs** files from the `examples` directory, you will see:
 - `main` function that starts the compositor.
 - `start_example_client_code` function that starts (after some delay) a code that would normally come from a client application. In our case, it's responsible for:
   - Sending HTTP requests that start/configure compositor instance.
@@ -30,7 +30,7 @@ Example requests that we are sending from client code are defined using `json!` 
 
 > Based on [simple_ffmpeg](https://github.com/membraneframework/video_compositor/blob/master/examples/simple_ffmpeg.rs) example 
 
-Init request that starts compositor, provides some configuration options that can't be changed dynamically, for example whether web renderer support should be enabled.
+Init request that starts compositor, provides basic configuration options that can't be changed dynamically, for example, whether web renderer support should be enabled.
 
 ```rust
     common::post(&json!({
@@ -42,7 +42,7 @@ Init request that starts compositor, provides some configuration options that ca
     }))?;
 ```
 
-Run `ffplay` that will listen on port 8002 for an output stream from the compositor. Port is defined in SDP file. Using `ffplay` is just an example, you can use any other tool that can read RTP stream.
+Run `ffplay` that will listen on port 8002 for an output stream from the compositor. Port is defined in SDP file. Using `ffplay` is just an example, you can use any other tool that can read an RTP stream.
 
 ```rust
     let output_sdp = write_example_sdp_file("127.0.0.1", 8002)?;
@@ -76,7 +76,7 @@ At this point, the compositor does not have anything configured to send to the `
 
 Register input stream. We are telling the compositor here that it should listen on port 8004 for an RTP stream.
 
-If the compositor would receive frames at this point it would be ignored. Input stream needs to be used in scene definition if you want to access those frames.
+If the compositor would receive frames at this point it would be ignored. The scene needs to be updated to use `input_1` before frames from that input are consumed.
 
 ```rust
     common::post(&json!({
@@ -87,7 +87,7 @@ If the compositor would receive frames at this point it would be ignored. Input 
     }))?;
 ```
 
-Register example sender. This request compiles shader on the server, but it does not use it for anything yet.
+Register example shader. This request compiles a shader on the server and prepares it for use in the scene.
 
 ```rust
     let shader_source = include_str!("../compositor_render/examples/silly/silly.wgsl");
@@ -101,9 +101,9 @@ Register example sender. This request compiles shader on the server, but it does
 
 Define the main configuration of the processing pipeline. We are defining here that:
 - We have a single node (`shader_node_1`) that applies shader transformation on its inputs. In this case, that input is RTP stream that we registered before.
-- Previously registered output stream `output_1` will get frames from it's input_pad `shader_node_1`.
+- Previously registered output stream `output_1` will get frames from its input_pad `shader_node_1`.
 
-If the pipeline was already started this change will be applied immediately, otherwise, it constructs the entire processing pipeline, but it does not produce or consume any frames. Inputs and outputs used in the scene need to be already registered when sending this request.
+If the pipeline was already started this change will be applied immediately. Otherwise, it constructs the entire processing pipeline, but it does not produce or consume any frames. Inputs and outputs used in the scene need to be already registered when sending this request.
 
 ```rust
     common::post(&json!({
