@@ -1,0 +1,123 @@
+## API
+
+Compositor exposes HTTP API on port 8001. After spawning a compositor process the first request has to be [an init request](https://github.com/membraneframework/video_compositor/wiki/API---general#init).
+
+
+## Request types
+
+All the requests should be sent to the same endpoint `/` using a POST request.
+
+### Init
+
+```typescript
+Init {
+    type: "init",
+    web_renderer: {
+        init: boolean
+    },
+    framerate: number,
+    stream_fallback_timeout_ms?: number // default: 1000
+}
+```
+
+Init request triggers the initial setup of a compositor. It defines the base settings of a compositor that need to be evaluated before any other work happens.
+
+- `web_renderer.init` - Enable web renderer support. If `false`, an attempt to register any transformation that is using a web renderer will fail.
+- `framerate` - Target framerate of the output streams.
+- `stream_fallback_timeout_ms` (default: 1000) - Timeout that defines when the compositor should switch to fallback on the input stream that stopped sending frames. See [fallback documentation](https://github.com/membraneframework/video_compositor/wiki/Main-concepts#fallback) to learn more.
+
+***
+
+### Update scene
+
+```typescript
+UpdateScene {
+    type: "update_scene",
+    nodes: Array<Node>,
+    outputs: Array<Output>,
+}
+
+Node {
+    type: "shader" | "web_renderer" | "text_renderer" | "builtin",
+    node_id: NodeId,
+    input_pads: Array<NodeId>,
+    fallback_id?: NodeId,
+    ...
+}
+
+Output {
+    output_id: string,
+    input_pad: NodeId,
+}
+
+NodeId = string
+```
+
+Update [scene](https://github.com/membraneframework/video_compositor/wiki/Main-concepts#scene).
+
+- `nodes` - List of nodes in the pipeline. Each node defines how inputs are converted into an output.
+  - `nodes[].node_id` - Id of a node.
+  - `nodes[].input_pads` - List of node ids that identify nodes needed for current node to render. Actual meaning of that list depend on specific node implementation.
+  - `nodes[].fallback_id` - Id of a node that will be used instead of the current one if fallback is triggered.
+  - `nodes[].*` - other params depend on the node type. See [Api - nodes](https://github.com/membraneframework/video_compositor/wiki/API-%E2%80%90-nodes) for more.
+- `outputs` - List of outputs. Identifies which nodes should be used to produce RTP output streams.
+  - `outputs[].output_id` - Id of an already registered output stream. See `RegisterOutputStream`.
+  - `outputs[].input_pad` - Id of a node that will be used to produce frames for output `output_id`.
+
+***
+
+### Register input stream
+
+```typescript
+RegisterInputStream {
+    type: "register",
+    entity_type: "input_stream",
+    input_id: string,
+    port: number
+}
+```
+
+Register a new [input stream](https://github.com/membraneframework/video_compositor/wiki/Main-concepts#inputoutput-streams).
+
+- `input_id` - Identifier that can be used in `UpdateScene` request to connect that stream to transformations or outputs.
+- `port` - UDP port that the compositor should listen for stream.
+
+***
+
+### Register output stream
+
+```typescript
+RegisterOutputStream {
+    type: "register",
+    entity_type: "output_stream",
+    output_id: string,
+    port: number,
+    ip: string,
+    resolution: {
+        width: number,
+        height: number,
+    },
+    encoder_settings: {
+        preset: EncoderPreset
+    }
+}
+
+EncoderPreset =
+    | "ultrafast"
+    | "superfast"
+    | "veryfast"
+    | "faster"
+    | "fast"
+    | "medium"
+    | "slow"
+    | "slower"
+    | "veryslow"
+    | "placebo"
+```
+
+Register a new [output stream](https://github.com/membraneframework/video_compositor/wiki/Main-concepts#inputoutput-streams).
+
+- `output_id` - Identifier that can be used in `UpdateScene` request to assign a node that will be used to produce frames for a stream.
+- `port` / `ip` - UDP port and IP where compositor should send the stream. 
+- `resolution` - Output resolution in pixels.
+- `encoder_settings.preset` - Preset for an encoder. See `FFmpeg` [docs](https://trac.ffmpeg.org/wiki/Encode/H.264#Preset) to learn more.
