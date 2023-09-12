@@ -1,6 +1,6 @@
 ### Scene
 
-Scene is a set of interconnected nodes that define set of transformations and which of those nodes should be used to produce output streams.
+The scene is a set of nodes that defines a set of transformations. Dependencies between nodes define an order of processing. Some of the nodes are designated as outputs, they will be used to produce output RTP streams that the compositor will send.
 
 Example scene:
 ```json
