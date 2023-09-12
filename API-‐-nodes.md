@@ -126,10 +126,12 @@ Coord = string
 
 - `Coord` should be an integer with the suffix `px` (pixels) or `%` (percent)
 
-- `texture_layouts[].top` - Distance between the top edge of an input and the top edge of the target texture.
-- `texture_layouts[].bottom` - Distance between the bottom edge of an input and the bottom edge of the target texture.
-- `texture_layouts[].left` - Distance between the left edge of an input and the left edge of the target texture.
-- `texture_layouts[].right` - Distance between the right edge of an input and the top right of the target texture.
-
+- texture_layouts
+  - `texture_layouts[].top` - Distance between the top edge of an input and the top edge of the target texture.
+  - `texture_layouts[].bottom` - Distance between the bottom edge of an input and the bottom edge of the target texture.
+  - `texture_layouts[].left` - Distance between the left edge of an input and the left edge of the target texture.
+  - `texture_layouts[].right` - Distance between the right edge of an input and the top right of the target texture.
+  
+  
 - `texture_layouts[].top`/`texture_layouts[].bottom` - Exactly one of those values is required. Values are mutually exclusive.
 - `texture_layouts[].left`/`texture_layouts[].rigth` - Exactly one of those values is required. Values are mutually exclusive.
