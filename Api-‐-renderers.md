@@ -15,7 +15,7 @@ RegisterRequest {
 ```typescript
 {
     type: "register",
-    entity_type: "shader"
+    entity_type: "shader",
     shader_id: string,
     source: string,
     fallback_strategy: FallbackStrategy,
@@ -41,7 +41,7 @@ RegisterRequest {
 {
     type: "register",
     entity_type: "image",
-    asset_type: "png" | "jpeg" | "gif" | "svg"
+    asset_type: "png" | "jpeg" | "gif" | "svg",
     url: string,
     resolution?: string,
 }
