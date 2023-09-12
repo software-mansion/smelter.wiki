@@ -1,6 +1,6 @@
 ## API
 
-Compositor exposes HTTP API on port 8001. After spawning a compositor process the first request has to be [an init request](https://github.com/membraneframework/video_compositor/wiki/API---general#init).
+Compositor exposes HTTP API on port 8001. After spawning a compositor process the first request has to be [an init request](https://github.com/membraneframework/video_compositor/wiki/API-%E2%80%90-general#init).
 
 
 ## Request types
