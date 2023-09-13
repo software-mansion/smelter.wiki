@@ -1,13 +1,13 @@
 ## Get started
 
-To familiarize yourself with a compositor you can start with `examples` directory. It includes example applications that use ffmpeg and ffplay to simulate compositor inputs and outputs.
+To familiarize yourself with a compositor you can start with `examples` directory. It includes example applications that use ffmpeg and ffplay to simulate compositor inputs and outputs. For a more detailed explanation of some of the terms used in this documentation, you can check [this page](https://github.com/membraneframework/video_compositor/wiki/Main-concepts).
 
 Running examples requires:
 
 - [Rust](https://www.rust-lang.org/tools/install)
 - [FFmpeg 6.0](https://ffmpeg.org/download.html)
 
-You can run an example by running:
+You can launch an example by running:
 
 ```console
 cargo run --release --example <example_name>
@@ -18,7 +18,7 @@ cargo run --release --example <example_name>
 ## How read/modify examples?
 
 You do not need to know Rust to run or modify our examples. When you open one of the **\*.rs** files from the `examples` directory, you will see:
-- `main` function that starts the compositor.
+- `main` function that starts the compositor and spawns a new thread for client code.
 - `start_example_client_code` function that starts (after some delay) a code that would normally come from a client application. In our case, it's responsible for:
   - Sending HTTP requests that start/configure compositor instance.
   - Starting `ffplay` process that listens on a specific port for the compositor output stream.
@@ -26,7 +26,7 @@ You do not need to know Rust to run or modify our examples. When you open one of
 
 Example requests that we are sending from client code are defined using `json!` macro. It supports everything that normal JSON syntax does, so you can modify those examples without any Rust-specific knowledge.
 
-## Example step by step
+## Example step by step walkthrough
 
 > Based on [simple_ffmpeg](https://github.com/membraneframework/video_compositor/blob/master/examples/simple_ffmpeg.rs) example 
 
