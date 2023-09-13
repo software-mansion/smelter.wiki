@@ -1,6 +1,6 @@
 ### Scene
 
-The scene is a set of nodes that defines a set of transformations. Dependencies between nodes define an order of processing. Some of the nodes are designated as outputs, they will be used to produce output RTP streams that the compositor will send.
+The scene is a set of nodes that defines a set of transformations. Dependencies between nodes define an order of processing. Some of the nodes are designated as outputs, they will be used to produce output RTP streams.
 
 Example scene:
 ```json
@@ -23,21 +23,28 @@ Example scene:
 }
 ```
 
-In the example above we are defining single node (`"example_node_1"`) that takes input stream `"example_input_1"` and applies some transformation. Resulting image produced by this node will be sent to output stream `"example_output_1"`.
+In the example above we are defining a single node (`"example_node_1"`) that takes input stream `"example_input_1"` and applies some transformation. The resulting image produced by this node will be sent to the output stream `"example_output_1"`.
 
 > Note: `"example_output_1"` and `"example_input_1"` would need to be registered before it's used in scene definition.
 
 ### Node
 
-Node is a core part of the scene. It represents single transformation on one or more other nodes or input streams that is producing single output image.
+Node is a core part of the scene. It represents an entity that is producing frames. Most nodes use provided inputs to generate their output image, while others do not take any inputs. We can divide nodes into a few categories:
+- Nodes that apply some effect on an image, for example, mirror image, or adding rounded corners.
+- Nodes that combine multiple inputs into one, for example, creating a tailed/grid layout of inputs.
+- Nodes that do not use inputs at all, for example, rendering text, displaying static images, or GIFs. 
 
 ### Input/Output streams
 
-TODO
+Input and output streams are RTP streams that the compositor is sending or receiving. Streams need to be registered first before they can be used for anything.
+
+Input stream after it is registered can be used in scene definition, under the `input_pads` field in the same way as any other node. RTP stream should be started after it's registered, but before it's used in the scene definition. If you start your RTP stream and immediately after that you send an [`UpdateScene`](https://github.com/membraneframework/video_compositor/wiki/API-%E2%80%90-general#update-scene) request, then you might get a few frames without that input. If you want to make sure that you are changing a scene after RTP stream already reached the compositor, then you can use our [Query API](http:://todo.todo/) to achieve that.
+
+Output stream registration prepares the pipeline, but the first frames will be sent after it's used in scene definition. It should work if you start listening for an output stream before updating a scene, but it's recommended to do that before the output is even registered.
 
 ### Renderers
 
-Renderers are entities that are capable of producing frames (potentially based on some provided input). Renderer could be a WGSL shader, web renderer instance or image. They are not directly part of the scene definition, instead they are used by nodes to implement transformation.
+Renderers are entities that are capable of producing frames (potentially based on some provided input). The renderer could be a WGSL shader, web renderer instance, or an image. They are not directly part of the scene definition. Instead, they are used by nodes to implement a transformation.
 
 Example of node that is using `shader` renderer:
 ```json
