@@ -57,7 +57,7 @@ See [web renderer documentation](https://github.com/membraneframework/video_comp
 
 ```typescript
 TextNode {
-    type: "text_renderer",
+    type: "text",
 
     node_id: NodeId,
     input_pads: Array<NodeId>,
@@ -71,7 +71,13 @@ TextNode {
     style?: "normal" | "italic" | "oblique", // default: "normal"
     align?: "left" | "right" | "justified" | "center", // default: "left"
     wrap?: "none" | "glyph" | "word",  // default: "none"
+    dimensions: TextDimensions;
 }
+
+TextDimensions = 
+    | { type: "fixed", width: number, height: number }
+    | { type: "fitted", max_width?: number, max_height?: number }
+    | { type: "fitted_column", width: number, max_height?: number }
 ```
 
 ### Image
