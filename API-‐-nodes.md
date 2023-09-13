@@ -18,6 +18,9 @@ ShaderParam {
 }
 ```
 
+`shader_id` - Id of a previously registered [shader](https://github.com/membraneframework/video_compositor/wiki/Api-%E2%80%90-renderers#shader).
+`shader_params` - Parameters passed to the shader. This object needs to match the structure of a type defined in shader sources.
+
 ### Web renderer
 
 ```typescript
