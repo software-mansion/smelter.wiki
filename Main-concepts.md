@@ -25,7 +25,7 @@ Example scene:
 
 In the example above we are defining a single node (`"example_node_1"`) that takes input stream `"example_input_1"` and applies some transformation. The resulting image produced by this node will be sent to the output stream `"example_output_1"`.
 
-> Note: `"example_output_1"` and `"example_input_1"` would need to be registered before it's used in scene definition.
+> Note: `"example_output_1"` and `"example_input_1"` would need to be registered before they are used in scene definition.
 
 ### Node
 
