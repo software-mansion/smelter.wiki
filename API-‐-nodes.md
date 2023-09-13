@@ -18,8 +18,17 @@ ShaderParam {
 }
 ```
 
-`shader_id` - Id of a previously registered [shader](https://github.com/membraneframework/video_compositor/wiki/Api-%E2%80%90-renderers#shader).
-`shader_params` - Parameters passed to the shader. This object needs to match the structure of a type defined in shader sources.
+See [shader documentation](https://github.com/membraneframework/video_compositor/wiki/Shader) to learn more.
+
+- `input_pads` - List of inputs that will be available in the shader. Inside the shader source, those inputs will be available as textures. The number of textures needs to be constant, so if you have less than 16 inputs, small 1x1 empty textures are passed instead.
+
+  ```wgsl
+  @group(0) @binding(0) var textures: binding_array<texture_2d<f32>, 16>;
+  ```
+
+
+- `shader_id` - Id of a previously registered [shader](https://github.com/membraneframework/video_compositor/wiki/Api-%E2%80%90-renderers#shader).
+- `shader_params` - Parameters passed to the shader. This object needs to match the structure of a type defined in shader sources.
 
 ### Web renderer
 
@@ -34,6 +43,8 @@ WebRendererNode {
     instance_id: string,
 }
 ```
+
+See [web renderer documentation](https://github.com/membraneframework/video_compositor/wiki/Shader) to learn more.
 
 ### Text renderer
 
