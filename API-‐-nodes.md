@@ -30,6 +30,14 @@ See [shader documentation](https://github.com/membraneframework/video_compositor
 - `shader_id` - Id of a previously registered [shader](https://github.com/membraneframework/video_compositor/wiki/Api-%E2%80%90-renderers#shader).
 - `shader_params` - Parameters passed to the shader. This object needs to match the structure of a type defined in shader sources.
 
+  ```wgsl
+  struct ExampleUserDefinedParams {
+      example_value: f32,
+  }
+
+  @group(1) @binding(0) var<uniform> example_user_provided_params: ExampleUserDefinedParams;
+  ```
+
 ### Web renderer
 
 ```typescript
