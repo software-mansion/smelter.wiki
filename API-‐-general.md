@@ -1,6 +1,6 @@
 ## API
 
-Compositor exposes HTTP API on port 8001. After spawning a compositor process the first request has to be [an init request](https://github.com/membraneframework/video_compositor/wiki/API-%E2%80%90-general#init). After the compositor is initialized you can configure the processing pipeline using `RegisterInputStream`/`RegisterOutputStre`/`UpdateScene` requests and when you are ready to start sending the output stream you can send a [`Start`](https://github.com/membraneframework/video_compositor/wiki/API-%E2%80%90-general#start) request.
+Compositor exposes HTTP API on port 8001. After spawning a compositor process the first request has to be [an init request](https://github.com/membraneframework/video_compositor/wiki/API-%E2%80%90-general#init). After the compositor is initialized you can configure the processing pipeline using `RegisterInputStream`/`RegisterOutputStre`/`UpdateScene` requests. When you are ready to start receiving the output stream from the compositor you can send a [`Start`](https://github.com/membraneframework/video_compositor/wiki/API-%E2%80%90-general#start) request.
 
 After the compositor is started with a [`Start`](https://github.com/membraneframework/video_compositor/wiki/API-%E2%80%90-general#start) request you can keep using `RegisterInputStream`, `RegisterOutputStre`, `UpdateScene` and others to modify the pipeline in real-time.
 
