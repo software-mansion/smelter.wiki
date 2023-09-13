@@ -51,7 +51,7 @@ WebRendererNode {
 }
 ```
 
-See [web renderer documentation](https://github.com/membraneframework/video_compositor/wiki/Shader) to learn more.
+See [web renderer documentation](https://github.com/membraneframework/video_compositor/wiki/Web-renderer) to learn more.
 
 ### Text renderer
 
