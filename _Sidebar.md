@@ -1,6 +1,8 @@
 - [Home](https://github.com/membraneframework/video_compositor/wiki/VideoCompositor)
 - [Get Started](https://github.com/membraneframework/video_compositor/wiki/Get-started)
 - [Main Concepts](https://github.com/membraneframework/video_compositor/wiki/Main-concepts)
+  - [Shader](https://github.com/membraneframework/video_compositor/wiki/Shader)
+  - [Web renderer](https://github.com/membraneframework/video_compositor/wiki/Web-renderer)
 - [API Reference](https://github.com/membraneframework/video_compositor/wiki/API-%E2%80%90-general)
   - [Node](https://github.com/membraneframework/video_compositor/wiki/API-%E2%80%90-nodes)
   - [Renderer](https://github.com/membraneframework/video_compositor/wiki/Api-%E2%80%90-renderers)
