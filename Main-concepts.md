@@ -36,7 +36,7 @@ Node is a core part of the scene. It represents an entity that is producing fram
 
 ### Input/Output streams
 
-Input and output streams are RTP streams that the compositor is sending or receiving. Streams need to be registered first before they can be used for anything.
+Input and output streams are RTP streams that the compositor is sending or receiving. Streams need to be registered first before they can be used for anything. See [`RegisterInputStream`](https://github.com/membraneframework/video_compositor/wiki/API-%E2%80%90-general#register-input-stream) / [`RegisterOutputStream`](https://github.com/membraneframework/video_compositor/wiki/API-%E2%80%90-general#register-output-stream) for more details.
 
 Input stream after it is registered can be used in scene definition, under the `input_pads` field in the same way as any other node. RTP stream should be started after it's registered, but before it's used in the scene definition. If you start your RTP stream and immediately after that you send an [`UpdateScene`](https://github.com/membraneframework/video_compositor/wiki/API-%E2%80%90-general#update-scene) request, then you might get a few frames without that input. If you want to make sure that you are changing a scene after RTP stream already reached the compositor, then you can use our [Query API](http:://todo.todo/) to achieve that.
 
