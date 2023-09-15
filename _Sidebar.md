@@ -1,4 +1,4 @@
-- [Home](https://github.com/membraneframework/video_compositor/wiki/VideoCompositor)
+- [Home](https://github.com/membraneframework/video_compositor/wiki/Home)
 - [Get Started](https://github.com/membraneframework/video_compositor/wiki/Get-started)
 - [Main Concepts](https://github.com/membraneframework/video_compositor/wiki/Main-concepts)
   - [Shader](https://github.com/membraneframework/video_compositor/wiki/Shader)
