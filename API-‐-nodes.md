@@ -9,13 +9,16 @@ ShaderNode {
     fallback_id?: NodeId,
 
     shader_id: string,
-    shader_params?: Array<ShaderParams>,
+    shader_params?: Array<ShaderParam>,
 }
 
-ShaderParam {
-    type: "f32" | "u32" | "i32" | "list" | "struct",
-    value: JSON,
-}
+ShaderParam = 
+  | { type: "f32", value: number }
+  | { type: "u32", value: number }
+  | { type: "i32", value: number }
+  | { type: "list", value: Array<ShaderParam> }
+  | { type: "struct", value: Array<ShaderParam & { field_name: string }> }
+
 ```
 
 See [shader documentation](https://github.com/membraneframework/video_compositor/wiki/Shader) to learn more.
