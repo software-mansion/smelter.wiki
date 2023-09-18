@@ -150,5 +150,5 @@ Starts the pipeline.
         .spawn()?;
 ```
 
-Start streaming example video over RTP to the local 8004 port. You can start streaming at any point after the compositor input is registered, but if the pipeline is started and the stream has not reached the compositor yet, you might see a few black frames at the beginning.
+Start streaming example video over RTP to the local 8004 port, previously registered input `input_1`. You can start streaming at any point after the compositor input is registered, but if the pipeline is started and the stream has not reached the compositor yet, you might see a few black frames at the beginning.
 
