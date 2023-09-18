@@ -30,8 +30,6 @@ Example requests that we are sending from client code are defined using `json!` 
 
 > Based on [simple_ffmpeg](https://github.com/membraneframework/video_compositor/blob/master/examples/simple_ffmpeg.rs) example 
 
-Init request that starts compositor, provides basic configuration options that can't be changed dynamically, for example, whether web renderer support should be enabled.
-
 ```rust
     common::post(&json!({
         "type": "init",
@@ -42,7 +40,7 @@ Init request that starts compositor, provides basic configuration options that c
     }))?;
 ```
 
-Run `ffplay` that will listen on port 8002 for an output stream from the compositor. Port is defined in SDP file. Using `ffplay` is just an example, you can use any other tool that can read an RTP stream.
+Init request that starts compositor, provides basic configuration options that can't be changed dynamically, for example, whether web renderer support should be enabled.
 
 ```rust
     let output_sdp = write_example_sdp_file("127.0.0.1", 8002)?;
@@ -53,9 +51,7 @@ Run `ffplay` that will listen on port 8002 for an output stream from the composi
         .spawn()?;
 ```
 
-Register output stream. We are telling the compositor here that it should send output stream `output_1` to the local port 8002 and what encoding options should be used.
-
-At this point, the compositor does not have anything configured to send to the `output_1`. It needs to be used in scene definition to start sending frames.
+Run `ffplay` that will listen on port 8002 for an output stream from the compositor. Port is defined in SDP file. Using `ffplay` is just an example, you can use any other tool that can read an RTP stream.
 
 ```rust
     common::post(&json!({
@@ -73,10 +69,9 @@ At this point, the compositor does not have anything configured to send to the `
         }
     }))?;
 ```
+Register output stream. We are telling the compositor here that it should send output stream `output_1` to the local port 8002 and what encoding options should be used.
 
-Register input stream. We are telling the compositor here that it should listen on port 8004 for an RTP stream.
-
-If the compositor would receive frames at this point it would be ignored. The scene needs to be updated to use `input_1` before frames from that input are consumed.
+At this point, the compositor does not have anything configured to send to the `output_1`. It needs to be used in scene definition to start sending frames.
 
 ```rust
     common::post(&json!({
@@ -87,7 +82,9 @@ If the compositor would receive frames at this point it would be ignored. The sc
     }))?;
 ```
 
-Register example shader. This request compiles a shader on the server and prepares it for use in the scene.
+Register input stream. We are telling the compositor here that it should listen on port 8004 for an RTP stream.
+
+If the compositor would receive frames at this point it would be ignored. The scene needs to be updated to use `input_1` before frames from that input are consumed.
 
 ```rust
     let shader_source = include_str!("../compositor_render/examples/silly/silly.wgsl");
@@ -99,11 +96,7 @@ Register example shader. This request compiles a shader on the server and prepar
     }))?;
 ```
 
-Define the main configuration of the processing pipeline. We are defining here that:
-- We have a single node (`shader_node_1`) that applies shader transformation on its inputs. In this case, that input is RTP stream that we registered before.
-- Previously registered output stream `output_1` will get frames from its input_pad `shader_node_1`.
-
-If the pipeline was already started this change will be applied immediately. Otherwise, it constructs the entire processing pipeline, but it does not produce or consume any frames. Inputs and outputs used in the scene need to be already registered when sending this request.
+Register an example shader. This request compiles a shader on the server and prepares it for use in the scene. `source` field should include the entire source code of a shader, in our example `include_str!` is reading the content of **silly.wgsl** into string at compile time.
 
 ```rust
     common::post(&json!({
@@ -128,7 +121,12 @@ If the pipeline was already started this change will be applied immediately. Oth
     }))?;
 ```
 
-Starts the pipeline.
+Define the main configuration of the processing pipeline. In the example:
+- We have a single node (`shader_node_1`) that applies shader transformation on its inputs. In this case, that input is an RTP stream that we registered before.
+- Previously registered output stream `output_1` will get frames from its input_pad `shader_node_1`.
+
+If the pipeline was already started this change will be applied immediately. Otherwise, it constructs the entire processing pipeline but does not produce or consume any frames. Inputs and outputs used in the scene must be already registered when sending this request.
+
 
 ```rust
     common::post(&json!({
@@ -136,7 +134,7 @@ Starts the pipeline.
     }))?;
 ```
 
-Start streaming example video over RTP to the local 8004 port. You should start streaming after the compositor input is registered.
+Starts the pipeline.
 
 ```rust
     Command::new("ffmpeg")
@@ -152,3 +150,6 @@ Start streaming example video over RTP to the local 8004 port. You should start 
         ])
         .spawn()?;
 ```
+
+Start streaming example video over RTP to the local 8004 port. You should start streaming after the compositor input is registered.
+
