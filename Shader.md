@@ -2,7 +2,7 @@ TODO
 
 ### Header
 
-Every user provided shader needs to include this code.
+Every user-provided shader should include the code below.
 
 ```wgsl
 struct VertexInput {
@@ -13,7 +13,7 @@ struct VertexInput {
 
 struct CommonShaderParameters {
     time: f32,
-    textures_count: u32,
+    texture_count: u32,
     output_resolution: vec2<u32>,
 }
 
