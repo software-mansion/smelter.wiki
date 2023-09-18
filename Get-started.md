@@ -69,7 +69,7 @@ Run `ffplay` that will listen on port 8002 for an output stream from the composi
         }
     }))?;
 ```
-Register output stream. We are telling the compositor here that it should send output stream `output_1` to the local port 8002 and what encoding options should be used.
+Register output stream. We are telling the compositor that it should send output stream `output_1` to the local port 8002 and what encoding options should be used.
 
 At this point, the compositor does not have anything configured to send to the `output_1`. It needs to be used in scene definition to start sending frames.
 
@@ -82,9 +82,9 @@ At this point, the compositor does not have anything configured to send to the `
     }))?;
 ```
 
-Register input stream. We are telling the compositor here that it should listen on port 8004 for an RTP stream.
+Register input stream. We are telling the compositor that it should listen on port 8004 for an RTP stream.
 
-If the compositor would receive frames at this point it would be ignored. The scene needs to be updated to use `input_1` before frames from that input are consumed.
+If the compositor would receive frames at this point it would be ignored. The scene needs to be updated to use `input_1` before frames from that input are used to render the scene.
 
 ```rust
     let shader_source = include_str!("../compositor_render/examples/silly/silly.wgsl");
@@ -127,7 +127,6 @@ Define the main configuration of the processing pipeline. In the example:
 
 If the pipeline was already started this change will be applied immediately. Otherwise, it constructs the entire processing pipeline but does not produce or consume any frames. Inputs and outputs used in the scene must be already registered when sending this request.
 
-
 ```rust
     common::post(&json!({
         "type": "start",
@@ -151,5 +150,5 @@ Starts the pipeline.
         .spawn()?;
 ```
 
-Start streaming example video over RTP to the local 8004 port. You should start streaming after the compositor input is registered.
+Start streaming example video over RTP to the local 8004 port. You can start streaming at any point after the compositor input is registered, but if the pipeline is started and the stream has not reached the compositor yet, you might see a few black frames at the beginning.
 
