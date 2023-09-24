@@ -51,7 +51,7 @@ UpdateScene {
 }
 
 Node {
-    type: "shader" | "web_renderer" | "text_renderer" | "builtin",
+    type: "shader" | "web_renderer" | "text_renderer" | "built-in",
     node_id: NodeId,
     input_pads: Array<NodeId>,
     fallback_id?: NodeId,
