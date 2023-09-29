@@ -2,14 +2,14 @@
 
 ```typescript
 ShaderNode {
-    type: "shader",
+  type: "shader",
 
-    node_id: NodeId,
-    input_pads: Array<NodeId>,
-    fallback_id?: NodeId,
+  node_id: NodeId,
+  input_pads: Array<NodeId>,
+  fallback_id?: NodeId,
 
-    shader_id: string,
-    shader_params?: Array<ShaderParam>,
+  shader_id: string,
+  shader_params?: Array<ShaderParam>,
 }
 
 ShaderParam = 
@@ -44,13 +44,13 @@ See [shader documentation](https://github.com/membraneframework/video_compositor
 
 ```typescript
 WebRendererNode {
-    type: "web_renderer",
+  type: "web_renderer",
 
-    node_id: NodeId,
-    input_pads: Array<NodeId>,
-    fallback_id?: NodeId,
+  node_id: NodeId,
+  input_pads: Array<NodeId>,
+  fallback_id?: NodeId,
 
-    instance_id: string,
+  instance_id: string,
 }
 ```
 
@@ -60,40 +60,40 @@ See [web renderer documentation](https://github.com/membraneframework/video_comp
 
 ```typescript
 TextNode {
-    type: "text",
+  type: "text",
 
-    node_id: NodeId,
-    input_pads: Array<NodeId>,
-    fallback_id?: NodeId,
+  node_id: NodeId,
+  input_pads: Array<NodeId>,
+  fallback_id?: NodeId,
 
-    content: string,
-    font_size: number, 
-    line_height?: number, // default: TextNode.font_size
-    color_rgba?: string, // default: "#FFFFFFFF"
-    font_family?: string, // default: "Verdana"
-    style?: "normal" | "italic" | "oblique", // default: "normal"
-    align?: "left" | "right" | "justified" | "center", // default: "left"
-    wrap?: "none" | "glyph" | "word",  // default: "none"
-    dimensions: TextDimensions;
+  content: string,
+  font_size: number, 
+  line_height?: number, // default: TextNode.font_size
+  color_rgba?: string, // default: "#FFFFFFFF"
+  font_family?: string, // default: "Verdana"
+  style?: "normal" | "italic" | "oblique", // default: "normal"
+  align?: "left" | "right" | "justified" | "center", // default: "left"
+  wrap?: "none" | "glyph" | "word",  // default: "none"
+  dimensions: TextDimensions;
 }
 
 TextDimensions = 
-    | { type: "fixed", width: number, height: number }
-    | { type: "fitted", max_width?: number, max_height?: number }
-    | { type: "fitted_column", width: number, max_height?: number }
+  | { type: "fixed", width: number, height: number }
+  | { type: "fitted", max_width?: number, max_height?: number }
+  | { type: "fitted_column", width: number, max_height?: number }
 ```
 
 ### Image
 
 ```typescript
 WebRendererNode {
-    type: "image",
+  type: "image",
 
-    node_id: NodeId,
-    input_pads: Array<NodeId>,
-    fallback_id?: NodeId,
+  node_id: NodeId,
+  input_pads: Array<NodeId>,
+  fallback_id?: NodeId,
 
-    image_id: string,
+  image_id: string,
 }
 ```
 
@@ -101,22 +101,22 @@ WebRendererNode {
 
 ```typescript
 BuiltinTransformationNode {
-    type: "built-in",
+  type: "built-in",
 
-    node_id: NodeId,
-    input_pads: Array<NodeId>,
-    fallback_id?: NodeId,
+  node_id: NodeId,
+  input_pads: Array<NodeId>,
+  fallback_id?: NodeId,
 
-    transformation: Transformation,
-    ...
+  transformation: Transformation,
+  ...
 }
 
 Transformation = 
-    | "transform_to_resolution"
-    | "fixed_position_layout"
-    | "tiled_layout"
-    | "mirror_image"
-    | "corners_rounding"
+  | "transform_to_resolution"
+  | "fixed_position_layout"
+  | "tiled_layout"
+  | "mirror_image"
+  | "corners_rounding"
 ```
 
 Transformation specyfic options:
@@ -125,14 +125,17 @@ Transformation specyfic options:
 
 ```typescript
 Options =
-  | { strategy: "stretch" }
-  | { strategy: "fill" }
+  | { strategy: "stretch", resolution: Resolution }
+  | { strategy: "fill", resolution: Resolution  }
   | {
-      strategy: "fit";
-      background_color_rgba: string; // default: "#FFFFFFFF"
-      horizontal_alignment: "left" | "right" | "center" | "justified";
-      vertical_alignment: "top" | "bottom" | "center" | "justified";
+      strategy: "fit",
+      resolution: Resolution, 
+      background_color_rgba: string, // default: "#FFFFFFFF"
+      horizontal_alignment: "left" | "right" | "center" | "justified",
+      vertical_alignment: "top" | "bottom" | "center" | "justified",
     };
+
+Resolution = { width: number, height: number };
 ```
 
 - `fixed_position_layout`
