@@ -29,6 +29,7 @@ RegisterShader = {
 RegisterWebRenderer = {
   type: "register",
   entity_type: "web_renderer",
+  instance_id: string,
   url: string,
   resolution: string,
   fallback_strategy: FallbackStrategy,
@@ -41,6 +42,7 @@ RegisterWebRenderer = {
 RegisterImage = {
   type: "register",
   entity_type: "image",
+  image_id: string,
   asset_type: "png" | "jpeg" | "gif" | "svg",
   url: string,
   resolution?: string,
