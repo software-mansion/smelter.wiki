@@ -175,7 +175,7 @@ Coord = string
 
 - `tiled_layout`
 
-```
+```typescript
 Options = {
   resolution: Resolution,
   margin?: number,
@@ -185,4 +185,6 @@ Options = {
   tile_aspect_ratio?: [number, number],
   background_color_rgba?: string,
 }
+
+Resolution = { width: number, height: number };
 ```
