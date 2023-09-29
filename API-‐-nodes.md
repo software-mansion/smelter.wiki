@@ -188,3 +188,19 @@ Options = {
 
 Resolution = { width: number, height: number };
 ```
+
+#### - `mirror_image`
+
+```typescript
+Options = {
+  mode?: "horizontal" | "vertical" | "horizontal-vertical",
+}
+```
+
+#### - `corners_rounding`
+
+```typescript
+Options = {
+  border_radius: string
+}
+```
