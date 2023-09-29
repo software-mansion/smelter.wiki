@@ -124,18 +124,21 @@ Transformation specyfic options:
 - `transform_to_resolution`
 
 ```typescript
-    strategy: "fit" | "fill" | "stretch"
-    resolution: {
-        width: number,
-        height: number,
-    },
-    background_color_rgba?: string; // default: "#FFFFFFFF", only valid when strategy=fit
+Options =
+  | { strategy: "stretch" }
+  | { strategy: "fill" }
+  | {
+      strategy: "fit";
+      background_color_rgba: string; // default: "#FFFFFFFF"
+      horizontal_alignment: "left" | "right" | "center" | "justified";
+      vertical_alignment: "top" | "bottom" | "center" | "justified";
+    };
 ```
 
 - `fixed_position_layout`
 
 ```typescript
-{
+Options = {
     texture_layouts: Array<TextureLayout>
     resolution: {
         width: number,
