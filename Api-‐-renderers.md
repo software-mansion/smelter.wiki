@@ -13,7 +13,7 @@ RegisterRequest = {
 ### Shader
 
 ```typescript
-RegisterShaderRequest = {
+RegisterShader = {
   type: "register",
   entity_type: "shader",
   shader_id: string,
@@ -26,7 +26,7 @@ RegisterShaderRequest = {
 ### Web renderer
 
 ```typescript
-RegisterWebRendererRequest = {
+RegisterWebRenderer = {
   type: "register",
   entity_type: "web_renderer",
   url: string,
@@ -38,7 +38,7 @@ RegisterWebRendererRequest = {
 ### Image
 
 ```typescript
-RegisterImageRequest = {
+RegisterImage = {
   type: "register",
   entity_type: "image",
   asset_type: "png" | "jpeg" | "gif" | "svg",
