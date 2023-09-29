@@ -11,13 +11,13 @@ All the requests should be sent to the same endpoint `/` using a POST request.
 ### Init
 
 ```typescript
-Init {
-    type: "init",
-    web_renderer: {
-        init: boolean
-    },
-    framerate: number,
-    stream_fallback_timeout_ms?: number // default: 1000
+Init = {
+  type: "init",
+  web_renderer: {
+    init: boolean
+  },
+  framerate: number,
+  stream_fallback_timeout_ms?: number // default: 1000
 }
 ```
 
@@ -32,8 +32,8 @@ Init request triggers the initial setup of a compositor. It defines the base set
 ### Start
 
 ```typescript
-Start {
-    type: "start"
+Start = {
+  type: "start"
 }
 ```
 
@@ -44,23 +44,23 @@ Starts the processing pipeline. If outputs are registered and defined in the sce
 ### Update scene
 
 ```typescript
-UpdateScene {
-    type: "update_scene",
-    nodes: Array<Node>,
-    outputs: Array<Output>,
+UpdateScene = {
+  type: "update_scene",
+  nodes: Array<Node>,
+  outputs: Array<Output>,
 }
 
-Node {
-    type: "shader" | "web_renderer" | "text_renderer" | "built-in",
-    node_id: NodeId,
-    input_pads: Array<NodeId>,
-    fallback_id?: NodeId,
-    ...
+Node = {
+  type: "shader" | "web_renderer" | "text_renderer" | "built-in",
+  node_id: NodeId,
+  input_pads: Array<NodeId>,
+  fallback_id?: NodeId,
+  ...
 }
 
-Output {
-    output_id: string,
-    input_pad: NodeId,
+Output = {
+  output_id: string,
+  input_pad: NodeId,
 }
 
 NodeId = string
@@ -82,11 +82,11 @@ Update [scene](https://github.com/membraneframework/video_compositor/wiki/Main-c
 ### Register input stream
 
 ```typescript
-RegisterInputStream {
-    type: "register",
-    entity_type: "input_stream",
-    input_id: string,
-    port: number
+RegisterInputStream = {
+  type: "register",
+  entity_type: "input_stream",
+  input_id: string,
+  port: number
 }
 ```
 
@@ -100,32 +100,32 @@ Register a new [input stream](https://github.com/membraneframework/video_composi
 ### Register output stream
 
 ```typescript
-RegisterOutputStream {
-    type: "register",
-    entity_type: "output_stream",
-    output_id: string,
-    port: number,
-    ip: string,
-    resolution: {
-        width: number,
-        height: number,
-    },
-    encoder_settings: {
-        preset: EncoderPreset
-    }
+RegisterOutputStream = {
+  type: "register",
+  entity_type: "output_stream",
+  output_id: string,
+  port: number,
+  ip: string,
+  resolution: {
+    width: number,
+    height: number,
+  },
+  encoder_settings: {
+    preset: EncoderPreset
+  }
 }
 
 EncoderPreset =
-    | "ultrafast"
-    | "superfast"
-    | "veryfast"
-    | "faster"
-    | "fast"
-    | "medium"
-    | "slow"
-    | "slower"
-    | "veryslow"
-    | "placebo"
+  | "ultrafast"
+  | "superfast"
+  | "veryfast"
+  | "faster"
+  | "fast"
+  | "medium"
+  | "slow"
+  | "slower"
+  | "veryslow"
+  | "placebo"
 ```
 
 Register a new [output stream](https://github.com/membraneframework/video_compositor/wiki/Main-concepts#inputoutput-streams).
@@ -138,10 +138,10 @@ Register a new [output stream](https://github.com/membraneframework/video_compos
 ### Register renderer
 
 ```typescript
-RegisterRenderer {
-    type: "register",
-    entity_type: "shader" | "web_renderer" | "image",
-    ... // renderer specific options
+RegisterRenderer = {
+  type: "register",
+  entity_type: "shader" | "web_renderer" | "image",
+  ... // renderer specific options
 }
 ```
 
@@ -150,7 +150,7 @@ See [renderer documentation](https://github.com/membraneframework/video_composit
 ### Unregister request
 
 ```typescript
-UnregisterRequest =
+Unregister =
   | { entity_type: "input_stream", input_id: string }
   | { entity_type: "output_stream", output_id: string }
   | { entity_type: "shader", shader_id: string }
