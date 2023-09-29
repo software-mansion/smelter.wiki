@@ -121,7 +121,7 @@ Transformation =
 
 Transformation specyfic options:
 
-- `transform_to_resolution`
+#### - `transform_to_resolution`
 
 ```typescript
 Options =
@@ -138,7 +138,7 @@ Options =
 Resolution = { width: number, height: number };
 ```
 
-- `fixed_position_layout`
+#### - `fixed_position_layout`
 
 ```typescript
 Options = {
@@ -173,7 +173,7 @@ Coord = string
 - `texture_layouts[].top`/`texture_layouts[].bottom` - Exactly one of those values is required. Values are mutually exclusive.
 - `texture_layouts[].left`/`texture_layouts[].rigth` - Exactly one of those values is required. Values are mutually exclusive.
 
-- `tiled_layout`
+#### - `tiled_layout`
 
 ```typescript
 Options = {
