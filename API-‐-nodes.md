@@ -130,9 +130,9 @@ Options =
   | {
       strategy: "fit",
       resolution: Resolution, 
-      background_color_rgba: string, // default: "#FFFFFFFF"
-      horizontal_alignment: "left" | "right" | "center" | "justified",
-      vertical_alignment: "top" | "bottom" | "center" | "justified",
+      background_color_rgba?: string, // default: "#FFFFFFFF"
+      horizontal_alignment?: "left" | "right" | "center" | "justified",
+      vertical_alignment?: "top" | "bottom" | "center" | "justified",
     };
 
 Resolution = { width: number, height: number };
@@ -142,19 +142,20 @@ Resolution = { width: number, height: number };
 
 ```typescript
 Options = {
-    texture_layouts: Array<TextureLayout>
-    resolution: {
-        width: number,
-        height: number,
-    },
-    background_color_rgba?: string; // default: "#FFFFFFFF"
+  texture_layouts: Array<TextureLayout>
+  resolution: {
+    width: number,
+    height: number,
+  },
+  background_color_rgba?: string; // default: "#FFFFFFFF"
 }
 
 TextureLayout {
-    top?: Coord,
-    bottom?: Coord,
-    left?: Coord,
-    right?: Coord,
+  top?: Coord,
+  bottom?: Coord,
+  left?: Coord,
+  right?: Coord,
+  rotation?: number,
 }
 
 Coord = string
@@ -171,3 +172,17 @@ Coord = string
   
 - `texture_layouts[].top`/`texture_layouts[].bottom` - Exactly one of those values is required. Values are mutually exclusive.
 - `texture_layouts[].left`/`texture_layouts[].rigth` - Exactly one of those values is required. Values are mutually exclusive.
+
+- `tiled_layout`
+
+```
+Options = {
+  resolution: Resolution,
+  margin?: number,
+  padding?: number,
+  horizontal_alignment?: "left" | "right" | "center" | "justified",
+  vertical_alignment?: "top" | "bottom" | "center" | "justified",
+  tile_aspect_ratio?: [number, number],
+  background_color_rgba?: string,
+}
+```
