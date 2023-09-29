@@ -134,3 +134,26 @@ Register a new [output stream](https://github.com/membraneframework/video_compos
 - `port` / `ip` - UDP port and IP where compositor should send the stream. 
 - `resolution` - Output resolution in pixels.
 - `encoder_settings.preset` - Preset for an encoder. See `FFmpeg` [docs](https://trac.ffmpeg.org/wiki/Encode/H.264#Preset) to learn more.
+
+### Register renderer
+
+```typescript
+RegisterRenderer {
+    type: "register",
+    entity_type: "shader" | "web_renderer" | "image",
+    ... // renderer specific options
+}
+```
+
+See [renderer documentation](https://github.com/membraneframework/video_compositor/wiki/Api-%E2%80%90-renderers) to learn more.
+
+### Unregister request
+
+```typescript
+UnregisterRequest =
+  | { entity_type: "input_stream", input_id: string }
+  | { entity_type: "output_stream", output_id: string }
+  | { entity_type: "shader", shader_id: string }
+  | { entity_type: "image", image_id: string }
+  | { entity_type: "web_renderer", instance_id: string };
+```
