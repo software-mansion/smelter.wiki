@@ -26,7 +26,7 @@ The rectangle formed by these triangles spans the whole clip space, i.e. [-1, 1]
 
 Each video passed in as input gets a separate rectangle, with the field `texture_id` describing which video this is.
 
-Since the compositor doesn't deal with complex geometry and most positioning should be taken care of by builtin transformations, we don't expect the users to write nontrivial vertex shaders very often. For just applying some funky effects to the video, fragment shaders are the way to go, and this very trivial vertex shader should take care of most of your needs (for transformations that receive a single video and only process it in the fragment shader):
+Since the compositor doesn't deal with complex geometry and most positioning/resizing/cropping should be taken care of by [builtin transformations](https://github.com/membraneframework/video_compositor/wiki/API-%E2%80%90-nodes#built-in-transformations), we don't expect the users to write nontrivial vertex shaders very often. For just applying some effects to the video, fragment shaders are the way to go. This vertex shader should take care of most of your needs (for transformations that receive a single video and only process it in the fragment shader):
 
 ```wgsl
 struct VertexOutput {
