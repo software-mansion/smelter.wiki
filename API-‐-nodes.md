@@ -147,7 +147,7 @@ Options = {
     width: number,
     height: number,
   },
-  background_color_rgba?: string; // default: "#FFFFFFFF"
+  background_color_rgba?: string, // default: "#FFFFFFFF"
 }
 
 TextureLayout {
@@ -155,7 +155,8 @@ TextureLayout {
   bottom?: Coord,
   left?: Coord,
   right?: Coord,
-  rotation?: number,
+  rotation?: number, // default: 0.0
+  scale?: number, // default: 1.0
 }
 
 Coord = string
