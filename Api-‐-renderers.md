@@ -31,7 +31,10 @@ RegisterWebRenderer = {
   entity_type: "web_renderer",
   instance_id: string,
   url: string,
-  resolution: string,
+  resolution: {
+    width: number,
+    height: number,
+  },
   fallback_strategy: FallbackStrategy,
 }
 ```
@@ -45,6 +48,9 @@ RegisterImage = {
   image_id: string,
   asset_type: "png" | "jpeg" | "gif" | "svg",
   url: string,
-  resolution?: string,
+  resolution?: {
+    width: number,
+    height: number,
+  },
 }
 ```
