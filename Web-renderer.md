@@ -1,7 +1,7 @@
 The web renderer allows you to render websites within the compositor. It's capable of embedding inputs provided in [`input_pads`](https://github.com/membraneframework/video_compositor/wiki/API-%E2%80%90-nodes#web-renderer) into a website. You can find a working example of the web renderer [here](https://github.com/membraneframework/video_compositor/blob/4b60a4a4f6db3e68240b8063015ef10ac27eddd8/examples/web_renderer.rs#L77).
 
 ## Web renderer walkthrough
-To demonstrate the capabilities of the web renderer, we'll guide you through creating a simple scene. Provided inputs will be rendered onto a canvas. Compositor provides a built-in function called `register_inputs`, which accepts canvas element IDs as arguments. The passed arguments should correspond to the inputs provided in the [`input_pads`](https://github.com/membraneframework/video_compositor/wiki/API-%E2%80%90-nodes#web-renderer) field.
+To demonstrate the capabilities of the web renderer, we'll guide you through creating a simple scene. Provided inputs will be rendered onto a canvas. Compositor provides a built-in function called [`register_inputs`](#register_inputs) which accepts canvas element IDs as arguments and maps them to their corresponding node IDs from [`input_pads`](https://github.com/membraneframework/video_compositor/wiki/API-%E2%80%90-nodes#web-renderer) field.
 
 ```html
 <html lang="en">
@@ -10,7 +10,7 @@ To demonstrate the capabilities of the web renderer, we'll guide you through cre
   <body>
   <script>
     register_inputs(
-      "example",
+      "example", // <- ID of the canvas
       // ..
     );
   </script>
@@ -69,5 +69,15 @@ WebRendererOptions = {
 }
 ```
 
-- `init` (default: true): Enables support for the Web Renderer. If set to `false`, attempting to register any transformation using the Web Renderer will fail.
+- `init` (default: true): Enables support for the web renderer. If set to `false`, attempting to register any transformation using the web renderer will fail.
 - `disable_gpu` (default: false): Disables GPU website rendering. Using CPU instead of GPU may lead to decreased performance and potential rendering issues.
+
+## `register_inputs`
+
+```typescript
+function register_inputs(...ids: string[]): void
+```
+
+Accepts arguments representing [canvas](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/canvas) 's [element ID](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/canvas). The function maps the passed element IDs to node IDs provided in [`input_pads`](https://github.com/membraneframework/video_compositor/wiki/API-%E2%80%90-nodes#web-renderer).
+The function should be called as soon as possible. If the compositor isn't able to map the node ID to the canvas's element ID the web renderer won't render that input.
+`register_inputs` can be called multiple times if you need to change the mapping. 
