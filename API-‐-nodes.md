@@ -69,11 +69,14 @@ TextNode {
   content: string,
   font_size: number, 
   line_height?: number, // default: TextNode.font_size
-  color_rgba?: string, // default: "#FFFFFFFF"
+  color_rgba?: string, // default: "#FFFFFFFF", color of text
+  background_color_rgba?: string, // default: "#00000000"
   font_family?: string, // default: "Verdana"
   style?: "normal" | "italic" | "oblique", // default: "normal"
   align?: "left" | "right" | "justified" | "center", // default: "left"
   wrap?: "none" | "glyph" | "word",  // default: "none"
+  weight?: "thin" | "extra_light" | "light" | "normal" | "medium" | "semi_bold" | "bold" | "extra_bold" | "black" // default: "normal"
+
   dimensions: TextDimensions;
 }
 
