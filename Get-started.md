@@ -15,7 +15,7 @@ cargo run --release --example <example_name>
 
 > For better performance, run examples with `--release` option. [Learn more](https://doc.rust-lang.org/book/ch14-01-release-profiles.html)
 
-## How read/modify examples?
+## How to read/modify examples?
 
 You do not need to know Rust to run or modify our examples. When you open one of the **\*.rs** files from the `examples` directory, you will see:
 - `main` function that starts the compositor and spawns a new thread for client code.
