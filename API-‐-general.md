@@ -15,9 +15,7 @@ All the requests should be sent to the same endpoint `/` using a POST request.
 ```typescript
 Init = {
   type: "init",
-  web_renderer: {
-    init: boolean
-  },
+  web_renderer: WebRendererOptions,
   framerate: number,
   stream_fallback_timeout_ms?: number // default: 1000
 }
@@ -25,7 +23,7 @@ Init = {
 
 Init request triggers the initial setup of a compositor. It defines the base settings of a compositor that need to be evaluated before any other work happens.
 
-- `web_renderer.init` - Enable web renderer support. If `false`, an attempt to register any transformation that is using a web renderer will fail.
+- `web_renderer` - Web renderer specific options. Read more [here](https://github.com/membraneframework/video_compositor/wiki/Web-renderer#global-options)
 - `framerate` - Target framerate of the output streams.
 - `stream_fallback_timeout_ms` (default: 1000) - Timeout that defines when the compositor should switch to fallback on the input stream that stopped sending frames. See [fallback](https://github.com/membraneframework/video_compositor/wiki/Main-concepts#fallback) to learn more.
 
