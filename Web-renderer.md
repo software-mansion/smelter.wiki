@@ -75,9 +75,9 @@ WebRendererOptions = {
 ## `register_inputs`
 
 ```typescript
-function register_inputs(...ids: string[]): void
+function register_inputs(...element_ids: string[]): void
 ```
 
-Accepts arguments representing [canvas](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/canvas)'s [element ID](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/canvas). The function maps the passed element IDs to node IDs provided in [`input_pads`](https://github.com/membraneframework/video_compositor/wiki/API-%E2%80%90-nodes#web-renderer).
-The function should be called as soon as possible. If the compositor isn't able to map the node ID to the canvas's element ID the web renderer won't render that input.
+The function maps the passed element IDs to node IDs provided in [`input_pads`](https://github.com/membraneframework/video_compositor/wiki/API-%E2%80%90-nodes#web-renderer). Each element ID represents ID of a [canvas](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/canvas).
+The function should be called as soon as possible. If the compositor can't map the node ID to the element ID the web renderer won't render that input.
 `register_inputs` can be called multiple times if you need to change the mapping. 
