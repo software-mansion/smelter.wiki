@@ -6,6 +6,7 @@ ShaderNode {
 
   node_id: NodeId,
   input_pads: Array<NodeId>,
+  resolution: Resoltion,
   fallback_id?: NodeId,
 
   shader_id: string,
