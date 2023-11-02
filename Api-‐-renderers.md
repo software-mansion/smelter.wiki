@@ -35,6 +35,7 @@ RegisterWebRenderer = {
     width: number,
     height: number,
   },
+  embedding_method: "chromium_embedding" | "native_embedding_over_content" | "native_embedding_under_content",
   fallback_strategy: FallbackStrategy,
 }
 ```
